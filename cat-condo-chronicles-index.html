@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cat Condo Chronicles is a cozy offline Android game where you build rooms, collect cats, earn rewards, and grow the cutest condo around.">
+  <title>Cat Condo Chronicles | Cozy Cat Condo Builder</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #fff5dc;
+  --cream: #fff9ed;
+  --paper: rgba(255,255,255,.84);
+  --ink: #291b35;
+  --muted: #705f77;
+  --purple: #7440a0;
+  --purple-dark: #4e2674;
+  --pink: #ff8fb8;
+  --orange: #ffb347;
+  --gold: #ffd36a;
+  --teal: #39bfd0;
+  --green: #72d27d;
+  --line: rgba(74,38,103,.15);
+  --shadow: 0 24px 70px rgba(60, 24, 83, .18);
+  --radius: 28px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% 10%, rgba(255, 143, 184, .42), transparent 22rem),
+    radial-gradient(circle at 90% 7%, rgba(57, 191, 208, .34), transparent 26rem),
+    radial-gradient(circle at 52% 0%, rgba(255, 211, 106, .42), transparent 24rem),
+    linear-gradient(180deg, #fff0c9 0%, #fff8ec 45%, #f7efff 100%);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .42;
+  background-image:
+    radial-gradient(circle, rgba(116,64,160,.13) 1.5px, transparent 1.5px),
+    radial-gradient(circle, rgba(255,143,184,.16) 1.5px, transparent 1.5px);
+  background-size: 42px 42px, 62px 62px;
+  background-position: 0 0, 18px 22px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img, svg {
+  max-width: 100%;
+}
+
+.container {
+  width: min(1160px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(18px);
+  background: rgba(255, 249, 237, .72);
+  border-bottom: 1px solid rgba(116,64,160,.12);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 78px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 900;
+  letter-spacing: -.03em;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  color: white;
+  background:
+    radial-gradient(circle at 35% 24%, #fff 0 5%, transparent 6%),
+    linear-gradient(135deg, var(--purple), var(--pink) 55%, var(--orange));
+  box-shadow: 0 12px 30px rgba(116,64,160,.28);
+  transform: rotate(-5deg);
+}
+
+.logo span {
+  font-size: 25px;
+  transform: rotate(5deg);
+}
+
+.brand-text {
+  display: grid;
+  line-height: 1.02;
+}
+
+.brand-text small {
+  color: var(--muted);
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+
+.brand-text strong {
+  font-size: 18px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-links a {
+  color: #5e4b69;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 10px 13px;
+  border-radius: 999px;
+}
+
+.nav-links a:hover {
+  background: rgba(116,64,160,.10);
+  color: var(--purple-dark);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 14px 20px;
+  border-radius: 999px;
+  border: 0;
+  font-weight: 900;
+  letter-spacing: -.01em;
+  cursor: pointer;
+  box-shadow: 0 15px 35px rgba(116,64,160,.22);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(116,64,160,.28);
+}
+
+.btn-primary {
+  color: white;
+  background: linear-gradient(135deg, var(--purple), #9d59c8 48%, var(--pink));
+}
+
+.btn-soft {
+  color: var(--purple-dark);
+  background: rgba(255,255,255,.74);
+  border: 1px solid rgba(116,64,160,.14);
+  box-shadow: none;
+}
+
+.hero {
+  position: relative;
+  padding: 76px 0 52px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(320px, .96fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.kicker {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+  border-radius: 999px;
+  color: var(--purple-dark);
+  background: rgba(255,255,255,.62);
+  border: 1px solid rgba(116,64,160,.14);
+  font-weight: 900;
+  font-size: 13px;
+  box-shadow: 0 10px 30px rgba(116,64,160,.08);
+}
+
+.kicker .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 6px rgba(114,210,125,.16);
+}
+
+h1 {
+  margin: 18px 0 16px;
+  font-size: clamp(44px, 7vw, 88px);
+  line-height: .92;
+  letter-spacing: -.075em;
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, #3d2359, var(--purple), #db5a95, #ff9f3f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lead {
+  max-width: 650px;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(18px, 2.1vw, 22px);
+  line-height: 1.55;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.trust-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 30px;
+  max-width: 680px;
+}
+
+.trust-card {
+  padding: 15px 16px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.62);
+  border: 1px solid rgba(116,64,160,.13);
+  box-shadow: 0 12px 34px rgba(116,64,160,.07);
+}
+
+.trust-card strong {
+  display: block;
+  font-size: 19px;
+  letter-spacing: -.04em;
+}
+
+.trust-card span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.game-card {
+  position: relative;
+  min-height: 580px;
+  padding: 22px;
+  border-radius: 42px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.72), rgba(255,255,255,.38)),
+    radial-gradient(circle at 20% 15%, rgba(255,143,184,.45), transparent 34%),
+    radial-gradient(circle at 82% 12%, rgba(57,191,208,.35), transparent 28%),
+    linear-gradient(180deg, #fff8df, #f3e6ff);
+  border: 1px solid rgba(116,64,160,.18);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.phone {
+  position: absolute;
+  inset: 42px 48px 42px auto;
+  width: min(320px, 72%);
+  border-radius: 42px;
+  padding: 14px;
+  background: linear-gradient(145deg, #2b1f37, #5d347a);
+  box-shadow: 0 28px 80px rgba(53,23,72,.36);
+  transform: rotate(4deg);
+}
+
+.phone-screen {
+  min-height: 500px;
+  border-radius: 31px;
+  overflow: hidden;
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.12), rgba(0,0,0,.12)),
+    radial-gradient(circle at 50% 20%, #ffe69a 0 11%, transparent 12%),
+    linear-gradient(180deg, #8bd6ee 0 34%, #c7f0d2 35% 56%, #f4d0a4 57% 100%);
+}
+
+.room {
+  position: absolute;
+  inset: 118px 22px 26px;
+  border-radius: 25px;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px),
+    linear-gradient(180deg, #ffd8a8 0 44%, #c77a4f 45% 100%);
+  background-size: 36px 100%, 100% 100%;
+  border: 5px solid rgba(94,52,122,.35);
+}
+
+.shelf {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  height: 12px;
+  border-radius: 999px;
+  background: #8f533a;
+  box-shadow: 0 20px 0 #8f533a, 0 40px 0 #8f533a;
+}
+
+.shelf.one { top: 92px; }
+.shelf.two { top: 220px; width: 56%; right: auto; }
+
+.cat {
+  position: absolute;
+  width: 54px;
+  height: 46px;
+  border-radius: 50% 50% 40% 40%;
+  background: #fff0cc;
+  box-shadow: inset -10px -8px 0 rgba(0,0,0,.08);
+}
+
+.cat::before,
+.cat::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-bottom: 20px solid #fff0cc;
+}
+
+.cat::before { left: 7px; transform: rotate(-16deg); }
+.cat::after { right: 7px; transform: rotate(16deg); }
+
+.cat .eyes {
+  position: absolute;
+  left: 14px;
+  top: 18px;
+  width: 6px;
+  height: 6px;
+  background: #3b2a44;
+  border-radius: 50%;
+  box-shadow: 20px 0 0 #3b2a44;
+}
+
+.cat.a { left: 48px; top: 110px; }
+.cat.b { right: 48px; top: 240px; background: #8160aa; }
+.cat.b::before, .cat.b::after { border-bottom-color: #8160aa; }
+.cat.c { left: 110px; bottom: 34px; background: #ffbf73; }
+.cat.c::before, .cat.c::after { border-bottom-color: #ffbf73; }
+
+.ui-pill {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 22px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ui-pill span {
+  padding: 8px 11px;
+  border-radius: 999px;
+  color: white;
+  background: rgba(62,32,82,.78);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.floating {
+  position: absolute;
+  border-radius: 24px;
+  padding: 14px 16px;
+  background: rgba(255,255,255,.88);
+  border: 1px solid rgba(116,64,160,.16);
+  box-shadow: 0 18px 45px rgba(70,27,92,.16);
+  font-weight: 900;
+}
+
+.floating small {
+  display: block;
+  color: var(--muted);
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.float-a { left: 18px; top: 84px; transform: rotate(-7deg); }
+.float-b { left: 32px; bottom: 94px; transform: rotate(5deg); }
+.float-c { right: 20px; bottom: 32px; transform: rotate(-4deg); }
+
+.section {
+  padding: 62px 0;
+}
+
+.section-title {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 26px;
+}
+
+.section-title h2 {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: .96;
+  letter-spacing: -.055em;
+}
+
+.section-title p {
+  max-width: 540px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.feature {
+  position: relative;
+  min-height: 230px;
+  padding: 26px;
+  border-radius: var(--radius);
+  background: rgba(255,255,255,.68);
+  border: 1px solid rgba(116,64,160,.14);
+  box-shadow: 0 18px 52px rgba(80,34,101,.10);
+  overflow: hidden;
+}
+
+.feature::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  right: -44px;
+  bottom: -42px;
+  border-radius: 50%;
+  background: rgba(255,143,184,.18);
+}
+
+.icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--gold), var(--pink));
+  font-size: 27px;
+  box-shadow: 0 13px 30px rgba(255,143,184,.23);
+}
+
+.feature h3 {
+  position: relative;
+  margin: 0 0 8px;
+  font-size: 22px;
+  letter-spacing: -.035em;
+}
+
+.feature p {
+  position: relative;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.58;
+}
+
+.showcase {
+  display: grid;
+  grid-template-columns: .95fr 1.05fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.panel {
+  padding: 30px;
+  border-radius: 32px;
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(116,64,160,.14);
+  box-shadow: 0 18px 52px rgba(80,34,101,.10);
+}
+
+.panel h2,
+.policy-card h2 {
+  margin: 0 0 14px;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+
+.panel p,
+.policy-card p,
+.policy-card li {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.checklist {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 22px 0 0;
+  list-style: none;
+}
+
+.checklist li {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: rgba(255,245,220,.74);
+  border: 1px solid rgba(116,64,160,.10);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.checklist li::before {
+  content: "✓";
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: var(--green);
+  font-size: 14px;
+}
+
+.timeline {
+  display: grid;
+  gap: 14px;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: start;
+  padding: 18px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(255,255,255,.8), rgba(255,255,255,.44));
+  border: 1px solid rgba(116,64,160,.13);
+}
+
+.step-number {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  color: white;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  font-weight: 950;
+}
+
+.step h3 {
+  margin: 0 0 4px;
+  font-size: 19px;
+  letter-spacing: -.03em;
+}
+
+.step p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.cta {
+  margin: 54px 0 76px;
+  padding: clamp(30px, 5vw, 54px);
+  border-radius: 42px;
+  color: white;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255,255,255,.28), transparent 16rem),
+    radial-gradient(circle at 85% 16%, rgba(255,211,106,.32), transparent 18rem),
+    linear-gradient(135deg, #4b2670, #7f45ae 48%, #d85893);
+  box-shadow: 0 28px 80px rgba(78,38,116,.30);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.cta h2 {
+  margin: 0 0 8px;
+  font-size: clamp(32px, 5vw, 58px);
+  line-height: .94;
+  letter-spacing: -.06em;
+}
+
+.cta p {
+  max-width: 660px;
+  margin: 0;
+  color: rgba(255,255,255,.82);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.cta .btn {
+  background: white;
+  color: var(--purple-dark);
+  box-shadow: 0 20px 45px rgba(0,0,0,.18);
+}
+
+.footer {
+  padding: 30px 0 44px;
+  border-top: 1px solid rgba(116,64,160,.12);
+  color: var(--muted);
+}
+
+.footer-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footer a {
+  font-weight: 850;
+  color: var(--purple-dark);
+}
+
+.policy-page {
+  padding: 48px 0 72px;
+}
+
+.policy-hero {
+  padding: clamp(30px, 5vw, 52px);
+  border-radius: 38px;
+  background:
+    radial-gradient(circle at 90% 5%, rgba(57,191,208,.24), transparent 18rem),
+    linear-gradient(135deg, rgba(255,255,255,.8), rgba(255,255,255,.58));
+  border: 1px solid rgba(116,64,160,.14);
+  box-shadow: var(--shadow);
+}
+
+.policy-hero h1 {
+  max-width: 900px;
+  margin: 12px 0 12px;
+  font-size: clamp(42px, 6vw, 76px);
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.meta-item {
+  padding: 15px;
+  border-radius: 19px;
+  background: rgba(255,255,255,.74);
+  border: 1px solid rgba(116,64,160,.12);
+}
+
+.meta-item strong {
+  display: block;
+  color: var(--purple-dark);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.meta-item span {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink);
+  font-weight: 850;
+}
+
+.policy-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 22px;
+  margin-top: 24px;
+  align-items: start;
+}
+
+.policy-nav {
+  position: sticky;
+  top: 98px;
+  padding: 18px;
+  border-radius: 26px;
+  background: rgba(255,255,255,.68);
+  border: 1px solid rgba(116,64,160,.12);
+}
+
+.policy-nav strong {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.policy-nav a {
+  display: block;
+  padding: 9px 10px;
+  border-radius: 14px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.policy-nav a:hover {
+  color: var(--purple-dark);
+  background: rgba(116,64,160,.08);
+}
+
+.policy-card {
+  margin-bottom: 16px;
+  padding: 28px;
+  border-radius: 28px;
+  background: rgba(255,255,255,.76);
+  border: 1px solid rgba(116,64,160,.13);
+  box-shadow: 0 14px 40px rgba(80,34,101,.08);
+}
+
+.policy-card h2 {
+  font-size: clamp(25px, 3vw, 34px);
+}
+
+.policy-card p {
+  margin: 0 0 12px;
+}
+
+.policy-card p:last-child {
+  margin-bottom: 0;
+}
+
+.policy-card ul {
+  margin: 10px 0 0;
+  padding-left: 22px;
+}
+
+@media (max-width: 920px) {
+  .hero-grid,
+  .showcase,
+  .cta,
+  .policy-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .game-card {
+    min-height: 500px;
+  }
+
+  .phone {
+    right: 50%;
+    transform: translateX(50%) rotate(2deg);
+  }
+
+  .feature-grid,
+  .trust-row,
+  .meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    display: block;
+  }
+
+  .section-title p {
+    margin-top: 12px;
+  }
+
+  .policy-nav {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .container {
+    width: min(100% - 22px, 1160px);
+  }
+
+  .nav {
+    min-height: auto;
+    padding: 14px 0;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .brand-text strong {
+    font-size: 16px;
+  }
+
+  .hero {
+    padding-top: 44px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .game-card {
+    min-height: 430px;
+    border-radius: 30px;
+  }
+
+  .phone {
+    width: 280px;
+    inset-top: 28px;
+  }
+
+  .phone-screen {
+    min-height: 385px;
+  }
+
+  .floating {
+    display: none;
+  }
+
+  .feature,
+  .panel,
+  .policy-card {
+    padding: 22px;
+  }
+
+  .cta {
+    border-radius: 30px;
+    margin-bottom: 46px;
+  }
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Cat Condo Chronicles home">
+        <span class="logo" aria-hidden="true"><span>🐾</span></span>
+        <span class="brand-text">
+          <small>Cozy idle game</small>
+          <strong>Cat Condo Chronicles</strong>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-plays">How It Plays</a>
+        <a href="cat-condo-chronicles-privacy.html">Privacy</a>
+      </nav>
+
+      <a class="btn btn-primary" href="#play">Coming to Google Play</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker"><span class="dot"></span> Offline Android game • No account required</div>
+          <h1>Build the cutest <span class="gradient-text">cat condo</span> one cozy room at a time.</h1>
+          <p class="lead">
+            Collect cats, decorate rooms, earn rewards, complete goals, and grow a relaxing little world made for quick check-ins and cozy play sessions.
+          </p>
+
+          <div class="hero-actions" id="play">
+            <a class="btn btn-primary" href="#" aria-label="Google Play link placeholder">Google Play Listing Coming Soon</a>
+            <a class="btn btn-soft" href="cat-condo-chronicles-privacy.html">View Privacy Policy</a>
+          </div>
+
+          <div class="trust-row" aria-label="Game highlights">
+            <div class="trust-card">
+              <strong>Offline</strong>
+              <span>Play without internet</span>
+            </div>
+            <div class="trust-card">
+              <strong>Cozy</strong>
+              <span>Relaxed cat collecting</span>
+            </div>
+            <div class="trust-card">
+              <strong>Local Saves</strong>
+              <span>Progress stays on device</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-card" aria-label="Stylized Cat Condo Chronicles game preview">
+          <div class="floating float-a">Daily Rewards<small>Check in, collect, grow</small></div>
+          <div class="floating float-b">Room Upgrades<small>Build the perfect condo</small></div>
+          <div class="floating float-c">Cat Goals<small>Complete cozy tasks</small></div>
+
+          <div class="phone" aria-hidden="true">
+            <div class="phone-screen">
+              <div class="ui-pill">
+                <span>🐟 2,450</span>
+                <span>⭐ Level 8</span>
+              </div>
+              <div class="room">
+                <div class="shelf one"></div>
+                <div class="shelf two"></div>
+                <div class="cat a"><span class="eyes"></span></div>
+                <div class="cat b"><span class="eyes"></span></div>
+                <div class="cat c"><span class="eyes"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-title">
+          <h2>A landing page that finally feels like the game.</h2>
+          <p>
+            This version gives the app a playful, polished first impression while still being simple enough to host as a static website.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="icon">🏠</div>
+            <h3>Build and decorate</h3>
+            <p>Create rooms, upgrade your condo, and make every space feel like a warm home for your cats.</p>
+          </article>
+
+          <article class="feature">
+            <div class="icon">🐱</div>
+            <h3>Collect cozy cats</h3>
+            <p>Unlock cats, watch your condo fill up, and keep progressing with simple goals and rewards.</p>
+          </article>
+
+          <article class="feature">
+            <div class="icon">🎁</div>
+            <h3>Rewards and goals</h3>
+            <p>Earn currencies, claim daily rewards, complete achievements, and always have something small to work toward.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-plays">
+      <div class="container showcase">
+        <div class="panel">
+          <h2>Simple, relaxing, and easy to jump back into.</h2>
+          <p>
+            Cat Condo Chronicles is designed for players who want a light, cozy experience instead of a stressful grind.
+            Open the game, collect your progress, make upgrades, and check on your growing cat condo.
+          </p>
+
+          <ul class="checklist">
+            <li>Offline gameplay with no account needed</li>
+            <li>Local progress saved on the device</li>
+            <li>Short play sessions that still feel rewarding</li>
+            <li>Family-friendly cat collecting and room building</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="timeline">
+            <div class="step">
+              <div class="step-number">1</div>
+              <div>
+                <h3>Start your condo</h3>
+                <p>Begin with a small cozy space and start earning your first rewards.</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-number">2</div>
+              <div>
+                <h3>Collect and upgrade</h3>
+                <p>Use your earnings to unlock rooms, cats, goals, and achievements.</p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-number">3</div>
+              <div>
+                <h3>Grow your cat world</h3>
+                <p>Keep improving the condo and come back anytime to continue your progress.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container cta">
+      <div>
+        <h2>Ready for Google Play.</h2>
+        <p>
+          The site now works as a proper landing page for the game, and the privacy policy is separated into its own clean page for Google Play Console.
+        </p>
+      </div>
+      <a class="btn" href="cat-condo-chronicles-privacy.html">Open Privacy Page</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"><span>🐾</span></span>
+        <span class="brand-text">
+          <small>Cat Condo Chronicles</small>
+          <strong>Cozy cat condo builder</strong>
+        </span>
+      </div>
+
+      <div>
+        <a href="cat-condo-chronicles-privacy.html">Privacy Policy</a>
+        <span aria-hidden="true"> • </span>
+        <span>Copyright 2026 Cat Condo Chronicles. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
